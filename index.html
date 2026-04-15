@@ -1,0 +1,1176 @@
+﻿<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>EQ Lab Talk 채널 기획 보고서</title>
+    <style>
+      :root {
+        --bg: #f8f9fb;
+        --surface: #ffffff;
+        --surface2: #f1f5f9;
+        --border: #e2e8f0;
+        --primary: #1e40af;
+        --primary-light: #dbeafe;
+        --accent: #0891b2;
+        --accent-light: #cffafe;
+        --text: #0f172a;
+        --text-sub: #64748b;
+        --green: #059669;
+        --green-light: #d1fae5;
+        --amber: #d97706;
+        --amber-light: #fef3c7;
+        --red: #dc2626;
+        --red-light: #fee2e2;
+        --radius: 12px;
+        --shadow: 0 1px 3px rgba(0, 0, 0, 0.08), 0 1px 2px rgba(0, 0, 0, 0.05);
+        --shadow-md:
+          0 4px 6px -1px rgba(0, 0, 0, 0.07), 0 2px 4px -2px rgba(0, 0, 0, 0.05);
+      }
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+      body {
+        font-family:
+          "Apple SD Gothic Neo",
+          "Malgun Gothic",
+          -apple-system,
+          BlinkMacSystemFont,
+          "Segoe UI",
+          sans-serif;
+        background: var(--bg);
+        color: var(--text);
+        line-height: 1.6;
+        padding: 40px 20px 80px;
+      }
+      .wrap {
+        max-width: 860px;
+        margin: 0 auto;
+      }
+
+      /* ─ 헤더 ─ */
+      .report-header {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: var(--radius);
+        padding: 36px 40px 32px;
+        margin-bottom: 32px;
+        box-shadow: var(--shadow);
+      }
+      .report-header .label {
+        font-size: 11px;
+        font-weight: 600;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        color: var(--primary);
+        margin-bottom: 8px;
+      }
+      .report-header h1 {
+        font-size: 28px;
+        font-weight: 700;
+        color: var(--text);
+        margin-bottom: 6px;
+      }
+      .report-header .date {
+        font-size: 13px;
+        color: var(--text-sub);
+        margin-bottom: 20px;
+      }
+      .tags {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+      }
+      .tag {
+        display: inline-block;
+        background: var(--primary-light);
+        color: var(--primary);
+        font-size: 12px;
+        font-weight: 600;
+        padding: 4px 12px;
+        border-radius: 99px;
+      }
+      .tag.green {
+        background: var(--green-light);
+        color: var(--green);
+      }
+      .tag.amber {
+        background: var(--amber-light);
+        color: var(--amber);
+      }
+      .tag.gray {
+        background: var(--surface2);
+        color: var(--text-sub);
+      }
+
+      /* ─ 섹션 ─ */
+      .section {
+        margin-bottom: 32px;
+      }
+      .section-title {
+        font-size: 13px;
+        font-weight: 600;
+        letter-spacing: 0.05em;
+        color: var(--text-sub);
+        text-transform: uppercase;
+        margin-bottom: 14px;
+        padding-left: 4px;
+      }
+
+      /* ─ 카드 ─ */
+      .card {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: var(--radius);
+        padding: 24px 28px;
+        box-shadow: var(--shadow);
+        margin-bottom: 12px;
+      }
+      .card-title {
+        font-size: 15px;
+        font-weight: 700;
+        color: var(--text);
+        margin-bottom: 8px;
+      }
+      .card-sub {
+        font-size: 13px;
+        color: var(--text-sub);
+        line-height: 1.7;
+      }
+
+      /* ─ 정의 박스 ─ */
+      .definition {
+        background: var(--primary-light);
+        border-left: 4px solid var(--primary);
+        border-radius: 0 var(--radius) var(--radius) 0;
+        padding: 18px 22px;
+        margin-bottom: 20px;
+        font-size: 14px;
+        font-weight: 600;
+        color: var(--primary);
+        line-height: 1.6;
+      }
+
+      /* ─ 3열 그리드 ─ */
+      .grid3 {
+        display: grid;
+        grid-template-columns: 1fr 1fr 1fr;
+        gap: 12px;
+        margin-bottom: 20px;
+      }
+      .grid2 {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 12px;
+      }
+      @media (max-width: 640px) {
+        .grid3,
+        .grid2 {
+          grid-template-columns: 1fr;
+        }
+      }
+
+      .feature-card {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: var(--radius);
+        padding: 20px;
+        box-shadow: var(--shadow);
+      }
+      .feature-card .fc-title {
+        font-size: 13px;
+        font-weight: 700;
+        margin-bottom: 10px;
+      }
+      .feature-card.blue .fc-title {
+        color: var(--primary);
+      }
+      .feature-card.teal .fc-title {
+        color: var(--accent);
+      }
+      .feature-card.green .fc-title {
+        color: var(--green);
+      }
+      .feature-card ul {
+        list-style: none;
+        padding: 0;
+      }
+      .feature-card li {
+        font-size: 12.5px;
+        color: var(--text-sub);
+        padding: 3px 0 3px 14px;
+        position: relative;
+      }
+      .feature-card li::before {
+        content: "•";
+        position: absolute;
+        left: 0;
+        color: var(--border);
+      }
+      .kpi-chips {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px;
+        margin-top: 10px;
+      }
+
+      /* ─ 기준 체크리스트 ─ */
+      .checklist {
+        list-style: none;
+        padding: 0;
+      }
+      .checklist li {
+        font-size: 13.5px;
+        color: var(--text-sub);
+        padding: 7px 0 7px 28px;
+        position: relative;
+        border-bottom: 1px solid var(--border);
+      }
+      .checklist li:last-child {
+        border-bottom: none;
+      }
+      .checklist li::before {
+        content: "✓";
+        position: absolute;
+        left: 0;
+        color: var(--green);
+        font-weight: 700;
+      }
+
+      /* ─ 콘티 이미지 그리드 ─ */
+      .conti-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 14px;
+        margin-bottom: 12px;
+      }
+      .conti-item {
+        border-radius: var(--radius);
+        overflow: hidden;
+        border: 1px solid var(--border);
+        background: var(--surface2);
+        box-shadow: var(--shadow);
+      }
+      .conti-item img {
+        width: 100%;
+        display: block;
+        aspect-ratio: 16/9;
+        object-fit: cover;
+      }
+      .conti-caption {
+        padding: 10px 14px 12px;
+        font-size: 12px;
+        color: var(--text-sub);
+        line-height: 1.5;
+        border-top: 1px solid var(--border);
+        background: var(--surface);
+      }
+      .conti-caption strong {
+        color: var(--text);
+        font-weight: 600;
+      }
+
+      /* ─ 우선순위 테이블 ─ */
+      .priority-table {
+        width: 100%;
+        border-collapse: collapse;
+      }
+      .priority-table thead tr {
+        background: var(--surface2);
+        border-bottom: 2px solid var(--border);
+      }
+      .priority-table th {
+        font-size: 11.5px;
+        font-weight: 600;
+        color: var(--text-sub);
+        padding: 10px 14px;
+        text-align: left;
+        letter-spacing: 0.04em;
+      }
+      .priority-table td {
+        padding: 14px 14px;
+        font-size: 13px;
+        border-bottom: 1px solid var(--border);
+        vertical-align: top;
+      }
+      .priority-table tr:last-child td {
+        border-bottom: none;
+      }
+      .priority-table tr:hover {
+        background: var(--bg);
+      }
+      .rank-badge {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 28px;
+        height: 28px;
+        border-radius: 50%;
+        font-size: 12px;
+        font-weight: 700;
+        color: #fff;
+      }
+      .rank-badge.green {
+        background: var(--green);
+      }
+      .rank-badge.amber {
+        background: var(--amber);
+      }
+      .topic-name {
+        font-weight: 600;
+        color: var(--text);
+        font-size: 12px;
+        white-space: nowrap;
+      }
+      .data-text {
+        font-size: 12px;
+        color: var(--text-sub);
+        line-height: 1.6;
+      }
+      .eq-text {
+        font-size: 12px;
+        color: var(--text-sub);
+        line-height: 1.6;
+      }
+      .status-chip {
+        display: inline-block;
+        padding: 3px 10px;
+        border-radius: 99px;
+        font-size: 11px;
+        font-weight: 600;
+        white-space: nowrap;
+      }
+      .status-chip.green {
+        background: var(--green-light);
+        color: var(--green);
+      }
+      .status-chip.amber {
+        background: var(--amber-light);
+        color: var(--amber);
+      }
+
+      /* ─ 제목 초안 카드 ─ */
+      .title-card {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: var(--radius);
+        overflow: hidden;
+        margin-bottom: 12px;
+        box-shadow: var(--shadow);
+      }
+      .title-card-header {
+        padding: 14px 20px;
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        border-bottom: 1px solid var(--border);
+      }
+      .title-card-header .num {
+        font-size: 13px;
+        font-weight: 700;
+        width: 28px;
+        height: 28px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+        color: #fff;
+      }
+      .num.blue {
+        background: var(--primary);
+      }
+      .num.teal {
+        background: var(--accent);
+      }
+      .num.green {
+        background: var(--green);
+      }
+      .title-card-header .topic {
+        font-weight: 700;
+        font-size: 14px;
+        color: var(--text);
+      }
+      .title-options {
+        padding: 16px 20px;
+        display: grid;
+        grid-template-columns: 1fr 1fr 1fr;
+        gap: 8px;
+        border-bottom: 1px solid var(--border);
+      }
+      @media (max-width: 640px) {
+        .title-options {
+          grid-template-columns: 1fr;
+        }
+      }
+      .title-option {
+        background: var(--surface2);
+        border: 1px solid var(--border);
+        border-radius: 8px;
+        padding: 10px 12px;
+      }
+      .title-option .opt-label {
+        font-size: 10px;
+        font-weight: 700;
+        color: var(--text-sub);
+        margin-bottom: 4px;
+        letter-spacing: 0.06em;
+      }
+      .title-option .opt-text {
+        font-size: 12.5px;
+        color: var(--text);
+        line-height: 1.5;
+      }
+      .title-card-footer {
+        padding: 12px 20px;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 16px;
+      }
+      .footer-item .f-label {
+        font-size: 11px;
+        font-weight: 700;
+        color: var(--text-sub);
+        margin-bottom: 4px;
+        letter-spacing: 0.05em;
+      }
+      .footer-item .f-text {
+        font-size: 12px;
+        color: var(--text-sub);
+        line-height: 1.5;
+      }
+      .footer-item .f-text.warn {
+        color: var(--amber);
+      }
+
+      /* ─ 원칙 카드 ─ */
+      .principle-card {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-left: 3px solid var(--primary);
+        border-radius: 0 var(--radius) var(--radius) 0;
+        padding: 16px 20px;
+        margin-bottom: 10px;
+        box-shadow: var(--shadow);
+      }
+      .principle-card h4 {
+        font-size: 13.5px;
+        font-weight: 700;
+        margin-bottom: 5px;
+        color: var(--text);
+      }
+      .principle-card p {
+        font-size: 12.5px;
+        color: var(--text-sub);
+        line-height: 1.6;
+      }
+
+      /* ─ 금지 표현 ─ */
+      .banned-grid {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin-top: 12px;
+      }
+      .banned-chip {
+        background: var(--red-light);
+        color: var(--red);
+        font-size: 12px;
+        font-weight: 600;
+        padding: 5px 12px;
+        border-radius: 6px;
+      }
+
+      /* ─ 액션 카드 ─ */
+      .action-card {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: var(--radius);
+        padding: 18px 22px;
+        margin-bottom: 10px;
+        display: flex;
+        gap: 16px;
+        box-shadow: var(--shadow);
+      }
+      .action-step {
+        width: 36px;
+        height: 36px;
+        border-radius: 50%;
+        background: var(--primary);
+        color: #fff;
+        font-size: 14px;
+        font-weight: 700;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+      }
+      .action-body h4 {
+        font-size: 14px;
+        font-weight: 700;
+        color: var(--text);
+        margin-bottom: 5px;
+      }
+      .action-body p {
+        font-size: 12.5px;
+        color: var(--text-sub);
+        line-height: 1.6;
+      }
+
+      /* ─ 구분선 ─ */
+      hr {
+        border: none;
+        border-top: 1px solid var(--border);
+        margin: 32px 0;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+      <!-- ══ 헤더 ══ -->
+      <div class="report-header">
+        <div class="label">Channel Report</div>
+        <h1>EQ Lab 채널 기획 보고서</h1>
+        <div class="date">
+          2026년 4월 15일 기준 · 직장의 불편한 장면을 EQ로 해설하는 채널
+        </div>
+        <div class="tags">
+          <span class="tag">Emotional Intelligence</span>
+          <span class="tag">Leadership</span>
+          <span class="tag">Communication</span>
+          <span class="tag">Self-awareness</span>
+          <span class="tag">Burnout Recovery</span>
+          <span class="tag">Team Culture</span>
+        </div>
+      </div>
+
+      <!-- ══ 채널 개요 ══ -->
+      <div class="section">
+        <div class="section-title">채널 개요</div>
+        <div class="card">
+          <div class="definition">
+            직장인이 바로 자기 경험에 연결할 수 있는 불편한 장면을<br />
+            EQ 전문가의 해설로 풀어내는 인사이트 숏·미드폼 콘텐츠
+          </div>
+          <div class="grid2">
+            <div>
+              <div class="card-title" style="font-size: 13px">핵심 타깃</div>
+              <ul class="checklist" style="margin-top: 8px">
+                <li>직장에서 불편한 감정 상황에 자주 놓이는 직장인</li>
+                <li>동료·상사와의 소통이 어렵다고 느끼는 실무자</li>
+                <li>팀장·리더·중간관리자 (심화 유입 경로)</li>
+                <li>자기 회복과 관계 개선에 관심 있는 직장인</li>
+              </ul>
+            </div>
+            <div>
+              <div class="card-title" style="font-size: 13px">
+                브랜드 메시지
+              </div>
+              <ul class="checklist" style="margin-top: 8px">
+                <li>감정지능은 타고나는 재능이 아니라 훈련 가능한 역량이다</li>
+                <li>직장에서 느끼는 불편함에는 이름이 있고, 이유가 있다</li>
+                <li>
+                  회복은 멈춤이 아니라 더 나은 지속 가능성을 만드는 전략이다
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ══ EQ Lab Talk ══ -->
+      <div class="section">
+        <div class="section-title">EQ Lab Talk — 채널 역할 · 포맷 · KPI</div>
+        <div class="card">
+          <div class="grid3" style="margin-bottom: 0">
+            <div>
+              <div
+                class="card-title"
+                style="
+                  font-size: 13px;
+                  color: var(--primary);
+                  margin-bottom: 10px;
+                "
+              >
+                채널 역할
+              </div>
+              <ul class="checklist">
+                <li>채널 최상단 유입 담당</li>
+                <li>새 구독자에게 채널 정체성 전달</li>
+                <li>쇼츠 연계로 알고리즘 노출 확대</li>
+              </ul>
+            </div>
+            <div>
+              <div
+                class="card-title"
+                style="
+                  font-size: 13px;
+                  color: var(--accent);
+                  margin-bottom: 10px;
+                "
+              >
+                포맷
+              </div>
+              <ul class="checklist">
+                <li>미드폼 6~8분 (롱폼 2~4편/월)</li>
+                <li>연결 쇼츠 1~2편 별도 제작</li>
+                <li>전문가 해설형 상황 반응 구조</li>
+              </ul>
+            </div>
+            <div>
+              <div
+                class="card-title"
+                style="
+                  font-size: 13px;
+                  color: var(--green);
+                  margin-bottom: 10px;
+                "
+              >
+                핵심 KPI
+              </div>
+              <ul class="checklist">
+                <li>노출 클릭률</li>
+                <li>첫 30초 유지율 · 평균 시청률</li>
+                <li>신규 구독 전환</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ══ 초기 성장 목표 ══ -->
+      <div class="section">
+        <div class="section-title">6개월 성장 목표</div>
+        <div class="card" style="padding: 0; overflow: hidden">
+          <table class="priority-table">
+            <thead>
+              <tr>
+                <th>월</th>
+                <th>구독자 순증</th>
+                <th>총 조회수</th>
+                <th>시청시간</th>
+                <th>핵심 포인트</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>1개월차</td>
+                <td>40~80명</td>
+                <td>800~1,400</td>
+                <td>35~65시간</td>
+                <td class="data-text">
+                  직장 불편 장면 + EQ 해설 언어가 시청자에게 통하는지 확인.
+                  제목·포맷·주제 우선순위 초기 조정 구간
+                </td>
+              </tr>
+              <tr>
+                <td>2개월차</td>
+                <td>80~140명</td>
+                <td>1,500~2,600</td>
+                <td>65~115시간</td>
+                <td class="data-text">
+                  어떤 주제·포맷이 재방문을 만드는지 패턴 탐색. 채널 언어가
+                  선명해지는 구간
+                </td>
+              </tr>
+              <tr>
+                <td>3개월차</td>
+                <td>140~220명</td>
+                <td>2,500~4,000</td>
+                <td>110~175시간</td>
+                <td class="data-text">
+                  EQ Lab Talk 미드폼 구조 확정. 쇼츠 연결 훅 패턴과 승자 주제
+                  후보 선별
+                </td>
+              </tr>
+              <tr>
+                <td>4개월차</td>
+                <td>200~310명</td>
+                <td>3,500~5,500</td>
+                <td>155~245시간</td>
+                <td class="data-text">
+                  롱폼-쇼츠 세트 제작 구조 고도화. 알고리즘 유입 경로 다양화
+                  시작
+                </td>
+              </tr>
+              <tr>
+                <td>5개월차</td>
+                <td>280~400명</td>
+                <td>5,000~7,500</td>
+                <td>220~335시간</td>
+                <td class="data-text">
+                  노출 클릭률 5%+ 안정 구간 목표. 채널 대표 주제 2~3개를
+                  시리즈로 정착
+                </td>
+              </tr>
+              <tr>
+                <td>6개월차</td>
+                <td>370~520명</td>
+                <td>6,500~9,500</td>
+                <td>290~420시간</td>
+                <td class="data-text">
+                  채널 신뢰도 축적 완료 시점. 심화 포맷 또는 다음 콘텐츠 축 확장
+                  여부 판단
+                </td>
+              </tr>
+              <tr style="background: var(--primary-light); font-weight: 700">
+                <td style="color: var(--primary); white-space: nowrap">
+                  6개월 합계
+                </td>
+                <td style="color: var(--primary); white-space: nowrap">
+                  1,110~1,670명
+                </td>
+                <td style="color: var(--primary); white-space: nowrap">
+                  19,800~30,500
+                </td>
+                <td style="color: var(--primary); white-space: nowrap">
+                  875~1,355시간
+                </td>
+                <td
+                  class="data-text"
+                  style="color: var(--primary); white-space: nowrap"
+                >
+                  누적 기준 · 정상선 달성 시 채널 확장 검토 가능
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- ══ 소재 조사 방법론 ══ -->
+      <div class="section">
+        <div class="section-title">소재 조사 방법론</div>
+        <div class="card">
+          <div class="grid3" style="margin-bottom: 0">
+            <div style="text-align: center; padding: 12px 0">
+              <div
+                style="
+                  font-size: 11px;
+                  font-weight: 700;
+                  color: var(--text-sub);
+                  margin-bottom: 6px;
+                  letter-spacing: 0.06em;
+                "
+              >
+                Step 1
+              </div>
+              <div
+                style="
+                  font-size: 13.5px;
+                  font-weight: 700;
+                  color: var(--primary);
+                  margin-bottom: 8px;
+                "
+              >
+                커뮤니티 우선 포착
+              </div>
+              <div
+                style="
+                  font-size: 12px;
+                  color: var(--text-sub);
+                  line-height: 1.6;
+                "
+              >
+                Blind 공개 노출, 네이버 커뮤니티, 직장인 설문·리뷰 데이터
+              </div>
+            </div>
+            <div
+              style="
+                text-align: center;
+                padding: 12px 0;
+                border-left: 1px solid var(--border);
+                border-right: 1px solid var(--border);
+              "
+            >
+              <div
+                style="
+                  font-size: 11px;
+                  font-weight: 700;
+                  color: var(--text-sub);
+                  margin-bottom: 6px;
+                  letter-spacing: 0.06em;
+                "
+              >
+                Step 2
+              </div>
+              <div
+                style="
+                  font-size: 13.5px;
+                  font-weight: 700;
+                  color: var(--accent);
+                  margin-bottom: 8px;
+                "
+              >
+                교차 확인
+              </div>
+              <div
+                style="
+                  font-size: 12px;
+                  color: var(--text-sub);
+                  line-height: 1.6;
+                "
+              >
+                기사 인용 수치 검토, 복수 출처 교차 검증
+              </div>
+            </div>
+            <div style="text-align: center; padding: 12px 0">
+              <div
+                style="
+                  font-size: 11px;
+                  font-weight: 700;
+                  color: var(--text-sub);
+                  margin-bottom: 6px;
+                  letter-spacing: 0.06em;
+                "
+              >
+                Step 3
+              </div>
+              <div
+                style="
+                  font-size: 13.5px;
+                  font-weight: 700;
+                  color: var(--green);
+                  margin-bottom: 8px;
+                "
+              >
+                전문지 해석 보강
+              </div>
+              <div
+                style="
+                  font-size: 12px;
+                  color: var(--text-sub);
+                  line-height: 1.6;
+                "
+              >
+                HBR·전문학술지로 <strong>&#39;왜 중요한가&#39;</strong> 설명,
+                메인 근거로는 사용 금지
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <hr />
+
+      <!-- ══ 콘티 이미지 ══ -->
+      <div class="section">
+        <div class="section-title">
+          영상 콘티 콘셉트 — 「매일 싸우는 구성원들, 어쩌면 좋죠?」
+        </div>
+        <div class="conti-grid">
+          <div class="conti-item">
+            <img src="KakaoTalk_20260414_173243892.png" alt="콘티 1" />
+            <div class="conti-caption">
+              <strong>① 오프닝</strong> — AI 생성 장면으로 갈등 상황 즉시 제시 ·
+              시청자가 바로 자기 상황에 연결
+            </div>
+          </div>
+          <div class="conti-item">
+            <img src="KakaoTalk_20260414_173243892_01.png" alt="콘티 2" />
+            <div class="conti-caption">
+              <strong>② 진행자 리딩</strong> — 사연 낭독 · "그래서 결국
+              프로젝트가 망해버리는 거죠"
+            </div>
+          </div>
+          <div class="conti-item">
+            <img src="KakaoTalk_20260414_173243892_03.png" alt="콘티 3" />
+            <div class="conti-caption">
+              <strong>③ 분석 코멘트</strong> — 반복되는 고립 문제 · "결국 문제는
+              본인에게 있음을 깨달아야"
+            </div>
+          </div>
+          <div class="conti-item">
+            <img src="KakaoTalk_20260414_173243892_02.png" alt="콘티 4" />
+            <div class="conti-caption">
+              <strong>④ 자막 장치</strong> — 시청자 사연 형식으로 몰입도·현실감
+              동시 확보 · 공감 유도 + 클립 확산 설계
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <hr />
+
+      <!-- ══ 주제 우선순위 ══ -->
+      <div class="section">
+        <div class="section-title">콘텐츠 주제 우선순위 Top 5</div>
+        <div class="card" style="padding: 0; overflow: hidden">
+          <table class="priority-table">
+            <thead>
+              <tr>
+                <th style="width: 44px"></th>
+                <th>주제</th>
+                <th>커뮤니티 근거 데이터</th>
+                <th>EQ 연결 포인트</th>
+                <th style="width: 100px">상태</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><span class="rank-badge green">01</span></td>
+                <td><div class="topic-name">퇴근 후 카톡 / 업무 연락</div></td>
+                <td>
+                  <div class="data-text">
+                    퇴근 후 연락 경험 <strong>66%</strong> · 밤 10시 이후
+                    <strong>30.8%</strong><br />(직장갑질119, n=1,000)
+                  </div>
+                </td>
+                <td>
+                  <div class="eq-text">
+                    경계 설정 · 심리적 안전감 · 예측 가능한 배려
+                  </div>
+                </td>
+                <td><span class="status-chip green">즉시 제작</span></td>
+              </tr>
+              <tr>
+                <td><span class="rank-badge green">02</span></td>
+                <td>
+                  <div class="topic-name">AI 도입했는데 오히려 일 늘어</div>
+                </td>
+                <td>
+                  <div class="data-text">
+                    AI 도입 후 업무 부담 증가 <strong>23.6%</strong><br />(Blind
+                    인증, 회계업계 n=229)
+                  </div>
+                </td>
+                <td>
+                  <div class="eq-text">
+                    역할 불안 · 책임 소재 불명확 · 변화 커뮤니케이션
+                  </div>
+                </td>
+                <td><span class="status-chip green">즉시 제작</span></td>
+              </tr>
+              <tr>
+                <td><span class="rank-badge green">03</span></td>
+                <td>
+                  <div class="topic-name">
+                    100시간 일해도 기록 못해 / 타임이팅
+                  </div>
+                </td>
+                <td>
+                  <div class="data-text">
+                    주 80h+ 근무 <strong>88.7%</strong> · 근로시간 축소 기재
+                    <strong>99.2%</strong><br />(Blind 인증 n=231)
+                  </div>
+                </td>
+                <td>
+                  <div class="eq-text">침묵의 규범 · 무력감 · 공정성 붕괴</div>
+                </td>
+                <td><span class="status-chip green">즉시 제작</span></td>
+              </tr>
+              <tr>
+                <td><span class="rank-badge amber">04</span></td>
+                <td><div class="topic-name">정서적 연봉</div></td>
+                <td>
+                  <div class="data-text">
+                    Blind 지수 기반 5만 명+ 데이터<br /><em
+                      >(원출처 보강 필요)</em
+                    >
+                  </div>
+                </td>
+                <td>
+                  <div class="eq-text">
+                    존중 · 자율성 · 성장감 · 관계 에너지
+                  </div>
+                </td>
+                <td><span class="status-chip amber">출처 보강 후</span></td>
+              </tr>
+              <tr>
+                <td><span class="rank-badge amber">05</span></td>
+                <td><div class="topic-name">상사 의전 / 직장상사 갈등</div></td>
+                <td>
+                  <div class="data-text">
+                    퇴사 고민 1위 직장상사 갈등 · 의전 부담 <strong>70%</strong
+                    ><br />(잡코리아 2026, <em>원조사 확인 필요</em>)
+                  </div>
+                </td>
+                <td>
+                  <div class="eq-text">존중 결핍 · 위축 · 눈치 중심 협업</div>
+                </td>
+                <td><span class="status-chip amber">원조사 확인 후</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- ══ 즉시 제작 Top 3 ══ -->
+      <div class="section">
+        <div class="section-title">즉시 제작 Top 3 — 제목 초안</div>
+
+        <div class="title-card">
+          <div class="title-card-header">
+            <span class="num blue">01</span>
+            <span class="topic">퇴근 후 카톡 / 업무 연락</span>
+          </div>
+          <div class="title-options">
+            <div class="title-option">
+              <div class="opt-label">안 1</div>
+              <div class="opt-text">
+                퇴근했는데 왜 아직도 회사에 붙잡혀 있을까
+              </div>
+            </div>
+            <div class="title-option">
+              <div class="opt-label">안 2</div>
+              <div class="opt-text">
+                퇴근 후 카톡 한 통이 사람을 지치게 만드는 이유
+              </div>
+            </div>
+            <div class="title-option">
+              <div class="opt-label">안 3</div>
+              <div class="opt-text">밤 10시 이후 연락, 어디까지가 일일까</div>
+            </div>
+          </div>
+          <div class="title-card-footer">
+            <div class="footer-item">
+              <div class="f-label">제작 포인트</div>
+              <div class="f-text">
+                경계 설정·예측 가능한 배려를 중심으로 / EQ Lab Talk 미드폼 +
+                쇼츠 동시 제작 가능
+              </div>
+            </div>
+            <div class="footer-item">
+              <div class="f-label">주의</div>
+              <div class="f-text warn">
+                모든 야간 연락을 갑질로 단정하지 않는다 → 긴급도·기대치 규칙
+                설계 문제로 접근
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="title-card">
+          <div class="title-card-header">
+            <span class="num teal">02</span>
+            <span class="topic">AI 도입했는데 오히려 일 늘어</span>
+          </div>
+          <div class="title-options">
+            <div class="title-option">
+              <div class="opt-label">안 1</div>
+              <div class="opt-text">AI를 넣었는데 왜 팀은 더 바빠졌을까</div>
+            </div>
+            <div class="title-option">
+              <div class="opt-label">안 2</div>
+              <div class="opt-text">자동화했는데 왜 더 바빠졌을까</div>
+            </div>
+            <div class="title-option">
+              <div class="opt-label">안 3</div>
+              <div class="opt-text">
+                AI 초안은 빨라졌는데 사람은 왜 더 불안해졌나
+              </div>
+            </div>
+          </div>
+          <div class="title-card-footer">
+            <div class="footer-item">
+              <div class="f-label">제작 포인트</div>
+              <div class="f-text">
+                기술 도입 후 역할 불안·검토 부담 증가를 EQ로 해설 / EQ Lab Talk
+                미드폼으로 제작
+              </div>
+            </div>
+            <div class="footer-item">
+              <div class="f-label">주의</div>
+              <div class="f-text warn">
+                회계업계 데이터(n=229)를 전체 직장인으로 일반화하지 않는다
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="title-card">
+          <div class="title-card-header">
+            <span class="num green">03</span>
+            <span class="topic">100시간 일해도 기록 못해 / 타임이팅</span>
+          </div>
+          <div class="title-options">
+            <div class="title-option">
+              <div class="opt-label">안 1</div>
+              <div class="opt-text">100시간 일해도 기록 못하는 조직의 문제</div>
+            </div>
+            <div class="title-option">
+              <div class="opt-label">안 2</div>
+              <div class="opt-text">
+                오래 일하는 조직보다 더 위험한 건 기록되지 않는 노동이다
+              </div>
+            </div>
+            <div class="title-option">
+              <div class="opt-label">안 3</div>
+              <div class="opt-text">
+                힘든 건 야근보다 그 시간을 말할 수 없을 때다
+              </div>
+            </div>
+          </div>
+          <div class="title-card-footer">
+            <div class="footer-item">
+              <div class="f-label">제작 포인트</div>
+              <div class="f-text">
+                "말하지 못하는 조직"의 감정 구조를 중심으로 / 감정 고발보다 구조
+                해설형 접근이 안전
+              </div>
+            </div>
+            <div class="footer-item">
+              <div class="f-label">주의</div>
+              <div class="f-text warn">
+                업계 특수 사례임을 명시 / 노동이슈 단순 고발 콘텐츠로 흐르지
+                않는다
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ══ 운영 원칙 ══ -->
+      <div class="section">
+        <div class="section-title">채널 운영 원칙</div>
+        <div class="principle-card">
+          <h4>한 영상, 한 메시지</h4>
+          <p>
+            영상 1편은 하나의 핵심 메시지에 집중한다. 추가 설명·부가 내용은
+            과감히 덜어낸다.
+          </p>
+        </div>
+        <div class="principle-card">
+          <h4>제목·썸네일 설계</h4>
+          <p>
+            문제와 효익이 한 눈에 읽혀야 한다. 추상명사 대신 직장 상황 언어
+            중심으로 설계한다.
+          </p>
+        </div>
+        <div class="principle-card">
+          <h4>이론보다 적용 장면</h4>
+          <p>
+            설명보다 직장 내 실제 불편 장면과 언어 예시를 먼저 제시한다. EQ
+            개념은 장면 뒤에 붙인다.
+          </p>
+        </div>
+        <div class="principle-card">
+          <h4>소재 포착 원칙</h4>
+          <p>
+            한국 직장인이 실제 반응한 흔적(Blind·커뮤니티)에서 먼저 소재를
+            잡는다. HBR 등 전문지는 해석 보강에만 사용한다.
+          </p>
+        </div>
+        <div class="principle-card">
+          <h4>출처 투명성</h4>
+          <p>
+            기사 인용 수치와 커뮤니티 경험담은 같은 층위로 섞지 않는다. 직접
+            원출처가 약한 주제는 보강 후 제작한다.
+          </p>
+        </div>
+        <div class="principle-card">
+          <h4>단정 표현 금지</h4>
+          <p>
+            "한국 직장인은 다 ~한다" 류의 과잉 일반화 표현을 쓰지 않는다. 업계
+            특수 사례를 보편 현상으로 단정하지 않는다.
+          </p>
+        </div>
+
+        <div style="margin-top: 16px"></div>
+      </div>
+    </div>
+    <!-- /wrap -->
+  </body>
+</html>
